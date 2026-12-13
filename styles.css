@@ -113,7 +113,7 @@
 }
 .ui-menu-button, .ui-backdrop { display: none; }
 
-@media (max-width: 780px) {
+@media (max-width: 759px) {
   .ui-layout.has-menu { display: block; }
   .ui-menu-button { display: flex; }
   .ui-layout.no-drawer .ui-menu-button, .ui-layout.no-drawer .ui-sidebar { display: none; }
@@ -126,6 +126,13 @@
   }
   .drawer-open .ui-sidebar { transform: translateX(0); visibility: visible; }
   .drawer-open .ui-backdrop { display: block; position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.45); }
+}
+/* A phone: the name matters more than the logo. */
+@media (max-width: 479px) {
+  .ui-logo { display: none; }
+  .ui-app-name { font-size: 15px; }
+  .ui-topbar .ui-button, .ui-topbar .ui-avatar { width: 36px; height: 36px; }
+  .ui-topbar-extra { gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .ui-sidebar, .ui-menu-chevron svg { transition: none; } }
 @media print { .ui-topbar, .ui-sidebar, .ui-backdrop { display: none !important; } .ui-layout.has-menu { display: block; } }

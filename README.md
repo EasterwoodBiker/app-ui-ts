@@ -11,8 +11,8 @@ git submodule add https://github.com/EasterwoodBiker/app-ui-ts frontend/vendor/a
 
 1. `frontend/package.json`: `"app-ui-ts": "file:vendor/app-ui-ts"`, dan `npm install`.
 2. Kopieer `theme-boot.js` naar `frontend/public/` en laad hem in `<head>` van `index.html`. Heeft de
-   app een service worker, haal dit bestand dan network-first op (niet cache-first) en verhoog de
-   cacheversie.
+   app een service worker die dit bestand cache-first bewaart, dan zet de library de keuze bij het
+   laden alsnog goed (alleen de eerste flits kan verkeerd zijn).
 3. `main.tsx`: `import 'app-ui-ts/styles.css'` vóór de eigen stylesheet.
 4. Koppel de kleuren in de eigen CSS: `--ui-bg`, `--ui-surface`, `--ui-text`, `--ui-accent`,
    `--ui-accent-text`, `--ui-divider`.

@@ -19,6 +19,8 @@ export interface TopBarProps {
   user?: User | undefined;
   onSignOut?: (() => void) | undefined;
   userMenu?: ReactNode;
+  /** False only for an app that has no dark colours yet. */
+  themeToggle?: boolean;
   /** App-specific controls between the name and the language picker. */
   children?: ReactNode;
   /** Shows the menu button on small screens. AppLayout sets it. */
@@ -37,7 +39,7 @@ function ThemeToggle({ locale }: { locale: Locale }) {
 }
 
 export function TopBar(props: TopBarProps) {
-  const { appName, logo, locale, onLocaleChange, user, onSignOut, userMenu, children, onMenu } = props;
+  const { appName, logo, locale, onLocaleChange, user, onSignOut, userMenu, children, onMenu, themeToggle = true } = props;
   return (
     <header className="ui-topbar">
       {onMenu && (
@@ -49,7 +51,7 @@ export function TopBar(props: TopBarProps) {
         {logo && <span className="ui-logo">{logo}</span>}
         <span className="ui-app-name">{appName}</span>
       </a>
-      <ThemeToggle locale={locale} />
+      {themeToggle && <ThemeToggle locale={locale} />}
       <div className="ui-topbar-extra">{children}</div>
       <LanguageMenu locale={locale} onChange={onLocaleChange} />
       {user && onSignOut && (

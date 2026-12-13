@@ -10,6 +10,8 @@ export interface TopBarProps {
     user?: User | undefined;
     onSignOut?: (() => void) | undefined;
     userMenu?: ReactNode;
+    /** False only for an app that has no dark colours yet. */
+    themeToggle?: boolean;
     /** App-specific controls between the name and the language picker. */
     children?: ReactNode;
     /** Shows the menu button on small screens. AppLayout sets it. */

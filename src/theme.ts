@@ -21,6 +21,13 @@ export function themeCookie(theme: Theme, options: { domain?: string | undefined
   return parts.join("; ");
 }
 
+// theme-boot.js normally did this before first paint. A service worker can still serve an older
+// copy of that file, so the choice is applied again here.
+if (typeof document !== "undefined") {
+  const chosen = themeFromCookie(document.cookie);
+  if (chosen) document.documentElement.setAttribute("data-theme", chosen);
+}
+
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void): () => void {

@@ -16,6 +16,13 @@ export function themeCookie(theme, options = {}) {
         parts.push("Secure");
     return parts.join("; ");
 }
+// theme-boot.js normally did this before first paint. A service worker can still serve an older
+// copy of that file, so the choice is applied again here.
+if (typeof document !== "undefined") {
+    const chosen = themeFromCookie(document.cookie);
+    if (chosen)
+        document.documentElement.setAttribute("data-theme", chosen);
+}
 const listeners = new Set();
 function subscribe(listener) {
     listeners.add(listener);
