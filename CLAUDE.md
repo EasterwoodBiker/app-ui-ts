@@ -12,4 +12,4 @@ add it is in `README.md` (Dutch, on purpose).
 - **No router:** `SideMenu` takes `renderLink`.
 - `theme-boot.js` is copied into each app's `public/`; it and `src/theme.ts` read the same cookie.
 - CSS classes start with `ui-`; the stylesheet must not style bare elements.
-- No names, hosts or secrets of the infrastructure in this repo.
+- This repo is public so that CI can fetch it without a key: keep names, hosts and secrets out.
