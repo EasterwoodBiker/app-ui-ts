@@ -1,0 +1,38 @@
+{
+  "name": "app-ui-ts",
+  "version": "0.1.0",
+  "description": "Gedeelde bovenbalk, zijmenu en thema voor Erwins eigen React-apps",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./styles.css": "./styles.css",
+    "./theme-boot.js": "./theme-boot.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "styles.css", "theme-boot.js"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check-dist": "node scripts/check-dist.mjs"
+  },
+  "peerDependencies": {
+    "app-i18n-ts": "*",
+    "react": "^18 || ^19"
+  },
+  "peerDependenciesMeta": {
+    "app-i18n-ts": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

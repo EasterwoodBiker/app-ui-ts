@@ -1,0 +1,129 @@
+/* The shared bar and menu. An app sets these variables from its own colours, in :root (and, where
+   its values differ, in :root[data-theme='dark']), after importing this file. */
+:root {
+  color-scheme: light;
+  --ui-bg: #ffffff;
+  --ui-surface: #f3f4f6;
+  --ui-text: #16181d;
+  --ui-accent: #1f6feb;
+  --ui-accent-text: #ffffff;
+  --ui-divider: rgba(22, 24, 29, 0.16);
+  --ui-bar-height: 56px;
+  --ui-menu-width: 240px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #0f1216;
+  --ui-surface: #191e26;
+  --ui-text: #e6eaf0;
+  --ui-accent: #58a6ff;
+  --ui-accent-text: #0f1216;
+  --ui-divider: rgba(230, 234, 240, 0.18);
+}
+
+.ui-topbar {
+  position: sticky; top: 0; z-index: 70;
+  display: flex; align-items: center; gap: 10px;
+  box-sizing: border-box;
+  min-height: calc(var(--ui-bar-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 14px 0;
+  background: var(--ui-surface); color: var(--ui-text);
+  border-bottom: 1px solid var(--ui-divider);
+}
+.ui-brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; text-decoration: none; }
+.ui-logo {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: color-mix(in srgb, var(--ui-accent) 18%, transparent); color: var(--ui-accent);
+}
+.ui-app-name { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-topbar-extra { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+.ui-button, .ui-avatar {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--ui-divider); background: transparent; color: inherit;
+  font: inherit; cursor: pointer;
+}
+.ui-button:hover, .ui-avatar:hover { border-color: var(--ui-accent); }
+.ui-avatar { overflow: hidden; font-weight: 700; font-size: 13px; background: var(--ui-accent); color: var(--ui-accent-text); }
+.ui-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ui-button:focus-visible, .ui-avatar:focus-visible, .ui-option:focus-visible, .ui-brand:focus-visible {
+  outline: 2px solid var(--ui-accent); outline-offset: 2px;
+}
+.ui-flag { display: block; border-radius: 2px; box-shadow: 0 0 0 1px var(--ui-divider); }
+
+.ui-popover { position: relative; flex: none; }
+.ui-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 75;
+  box-sizing: border-box; min-width: 170px; margin: 0; padding: 6px; list-style: none;
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--ui-surface); color: var(--ui-text);
+  border: 1px solid var(--ui-divider); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.ui-panel-user { width: 240px; }
+.ui-panel-title { padding: 6px 8px; font-size: 12.5px; opacity: 0.7; overflow-wrap: anywhere; }
+.ui-option {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px;
+  border: 0; border-radius: 8px; background: transparent; color: inherit;
+  font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+}
+.ui-option:hover { background: color-mix(in srgb, var(--ui-text) 8%, transparent); }
+.ui-option[aria-current='true'] { font-weight: 700; }
+
+.ui-layout.has-menu {
+  display: grid; grid-template-columns: var(--ui-menu-width) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+.ui-layout.has-menu > .ui-topbar { grid-column: 1 / -1; }
+.ui-main { min-width: 0; }
+.ui-sidebar {
+  position: sticky; top: var(--ui-bar-height); align-self: start; overflow-y: auto;
+  box-sizing: border-box; height: calc(100vh - var(--ui-bar-height));
+  background: var(--ui-surface); color: var(--ui-text); border-right: 1px solid var(--ui-divider);
+}
+.ui-menu { padding: 14px 10px 24px; }
+.ui-menu-list { list-style: none; margin: 0; padding: 0; }
+.ui-menu > .ui-menu-list > .ui-menu-section + .ui-menu-section { margin-top: 6px; }
+.ui-menu-section > .ui-menu-list { margin-left: 14px; padding-left: 6px; border-left: 1px solid var(--ui-divider); }
+.ui-menu-row { display: flex; align-items: center; border-radius: 8px; }
+.ui-menu-row > .ui-menu-link { font-weight: 700; font-size: 13px; }
+.ui-menu-row.level-1 > .ui-menu-link { font-size: 14.5px; }
+.ui-menu-chevron {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 30px; padding: 0; border: 0; border-radius: 6px;
+  background: transparent; color: inherit; opacity: 0.65; cursor: pointer;
+}
+.ui-menu-chevron svg { transition: transform 0.12s ease; }
+.ui-menu-chevron[aria-expanded='true'] svg { transform: rotate(90deg); }
+.ui-menu-link, .ui-menu-item {
+  display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; box-sizing: border-box;
+  padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--ui-text);
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer; overflow-wrap: anywhere;
+}
+.ui-menu-item { font-size: 13.5px; }
+.ui-menu-icon { flex: none; display: flex; }
+.ui-menu-link:hover, .ui-menu-item:hover, .ui-menu-chevron:hover { background: color-mix(in srgb, var(--ui-text) 8%, transparent); }
+.ui-menu-link:focus-visible, .ui-menu-item:focus-visible, .ui-menu-chevron:focus-visible {
+  outline: 2px solid var(--ui-accent); outline-offset: 1px;
+}
+.ui-menu-row.is-parent > .ui-menu-link { color: var(--ui-accent); }
+.ui-menu-row.is-active > .ui-menu-link, .ui-menu-item.is-active {
+  background: var(--ui-accent); color: var(--ui-accent-text); font-weight: 700;
+}
+.ui-menu-button, .ui-backdrop { display: none; }
+
+@media (max-width: 780px) {
+  .ui-layout.has-menu { display: block; }
+  .ui-menu-button { display: flex; }
+  .ui-sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 90;
+    width: min(280px, 86vw); height: auto; padding-top: env(safe-area-inset-top);
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.18s ease, visibility 0.18s;
+  }
+  .drawer-open .ui-sidebar { transform: translateX(0); visibility: visible; }
+  .drawer-open .ui-backdrop { display: block; position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.45); }
+}
+@media (prefers-reduced-motion: reduce) { .ui-sidebar, .ui-menu-chevron svg { transition: none; } }
+@media print { .ui-topbar, .ui-sidebar, .ui-backdrop { display: none !important; } .ui-layout.has-menu { display: block; } }
