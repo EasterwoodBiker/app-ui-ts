@@ -30,7 +30,7 @@ const { locale, setLocale } = useI18n()
 </AppLayout>
 ```
 
-Zonder `menu` geen zijmenu; `<TopBar>` zonder `user` is voor de loginpagina. De foto komt van
+Een app met een eigen tabbalk op de telefoon geeft `drawerOnPhone={false}`. Zonder `menu` geen zijmenu; `<TopBar>` zonder `user` is voor de loginpagina. De foto komt van
 `GET /api/auth/avatar` uit `nextcloud-login-ts` (vanaf v1.5.0); zonder foto verschijnen initialen.
 
 ## Ontwikkelen

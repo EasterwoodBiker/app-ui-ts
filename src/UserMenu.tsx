@@ -35,7 +35,7 @@ export interface UserMenuProps {
 }
 
 export function UserMenu({ locale, user, onSignOut, children }: UserMenuProps) {
-  const { open, toggle, ref } = usePopover();
+  const { open, toggle, close, ref } = usePopover();
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [user.avatarUrl]);
 
@@ -53,7 +53,13 @@ export function UserMenu({ locale, user, onSignOut, children }: UserMenuProps) {
         )}
       </button>
       {open && (
-        <div className="ui-panel ui-panel-user">
+        <div
+          className="ui-panel ui-panel-user"
+          onClick={(e) => {
+            // A link to another page closes the menu; a switch like push notifications does not.
+            if ((e.target as HTMLElement).closest("a")) close();
+          }}
+        >
           <div className="ui-panel-title">{label}</div>
           {children}
           <button type="button" className="ui-option" onClick={onSignOut}>

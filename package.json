@@ -1,6 +1,6 @@
 {
   "name": "app-ui-ts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Gedeelde bovenbalk, zijmenu en thema voor Erwins eigen React-apps",
   "type": "module",
   "license": "UNLICENSED",

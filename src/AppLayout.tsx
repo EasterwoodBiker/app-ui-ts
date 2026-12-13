@@ -10,12 +10,14 @@ export interface AppLayoutProps extends Omit<TopBarProps, "onMenu" | "children">
   menu?: ReactNode;
   /** Changes on navigation (pathname + search): closes the drawer. */
   routeKey?: string;
+  /** False for an app with its own tab bar on phones: no menu there, neither button nor drawer. */
+  drawerOnPhone?: boolean;
   /** App-specific controls in the bar. */
   barExtra?: ReactNode;
   children: ReactNode;
 }
 
-export function AppLayout({ menu, routeKey, barExtra, children, ...bar }: AppLayoutProps) {
+export function AppLayout({ menu, routeKey, barExtra, drawerOnPhone = true, children, ...bar }: AppLayoutProps) {
   const [drawer, setDrawer] = useState(false);
   const close = useCallback(() => setDrawer(false), []);
 
@@ -28,7 +30,7 @@ export function AppLayout({ menu, routeKey, barExtra, children, ...bar }: AppLay
   }, [drawer, close]);
 
   return (
-    <div className={`ui-layout${menu ? " has-menu" : ""}${drawer ? " drawer-open" : ""}`}>
+    <div className={`ui-layout${menu ? " has-menu" : ""}${drawerOnPhone ? "" : " no-drawer"}${drawer ? " drawer-open" : ""}`}>
       <TopBar {...bar} onMenu={menu ? () => setDrawer(true) : undefined}>
         {barExtra}
       </TopBar>
